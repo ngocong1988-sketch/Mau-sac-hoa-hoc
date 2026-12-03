@@ -1,0 +1,1762 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Phòng Thí Nghiệm Ảo: Sắc Màu Hóa Học (STEM THCS)</title>
+  <style>
+    :root {
+      --primary: #0f4c81;
+      --primary-light: #1e6bb8;
+      --accent: #0ea5e9;
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --text: #1e293b;
+      --muted: #64748b;
+      --border: #cbd5e1;
+      --success: #16a34a;
+      --warning: #d97706;
+      --danger: #dc2626;
+      --radius: 14px;
+      --shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      background: linear-gradient(135deg, #e0f2fe 0%, #f8fafc 45%, #eef2ff 100%);
+      color: var(--text);
+      min-height: 100vh;
+      line-height: 1.5;
+    }
+
+    /* HEADER */
+    header {
+      background: linear-gradient(120deg, #0f172a 0%, #0f4c81 60%, #1d4ed8 100%);
+      color: #ffffff;
+      padding: 16px 24px;
+      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.2);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .header-inner {
+      max-width: 1240px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.16);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 24px;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+    }
+
+    .brand h1 {
+      font-size: 1.25rem;
+      font-weight: 700;
+      letter-spacing: 0.2px;
+    }
+
+    .brand p {
+      font-size: 0.85rem;
+      color: #cbd5e1;
+    }
+
+    .header-actions {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .btn-header {
+      background: rgba(255, 255, 255, 0.15);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      padding: 8px 14px;
+      border-radius: 10px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .btn-header:hover {
+      background: rgba(255, 255, 255, 0.28);
+      transform: translateY(-1px);
+    }
+
+    .btn-header.quiz-trigger {
+      background: #f59e0b;
+      border-color: #fbbf24;
+      color: #0f172a;
+    }
+
+    .btn-header.quiz-trigger:hover {
+      background: #fbbf24;
+    }
+
+    /* CONTAINER */
+    .container {
+      max-width: 1240px;
+      margin: 20px auto;
+      padding: 0 16px 36px;
+    }
+
+    /* STATION TABS */
+    .station-nav {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+
+    @media (max-width: 960px) {
+      .station-nav {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 540px) {
+      .station-nav {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .tab-btn {
+      background: var(--card);
+      border: 2px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 12px;
+      text-align: left;
+      cursor: pointer;
+      transition: all 0.22s ease;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.03);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .tab-btn:hover {
+      border-color: var(--primary-light);
+      transform: translateY(-2px);
+    }
+
+    .tab-btn.active {
+      border-color: var(--primary);
+      background: linear-gradient(180deg, #eff6ff 0%, #ffffff 100%);
+      box-shadow: 0 6px 18px rgba(15, 76, 129, 0.16);
+    }
+
+    .tab-btn.active::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 4px;
+      background: var(--primary);
+    }
+
+    .tab-badge {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      padding: 2px 8px;
+      border-radius: 99px;
+      background: #e2e8f0;
+      color: #334155;
+      margin-bottom: 5px;
+    }
+
+    .tab-btn.active .tab-badge {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    .tab-title {
+      font-size: 0.94rem;
+      font-weight: 700;
+      color: var(--text);
+      display: block;
+    }
+
+    /* MAIN WORKSPACE GRID */
+    .workspace {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 20px;
+      align-items: start;
+    }
+
+    @media (max-width: 920px) {
+      .workspace {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .panel {
+      background: var(--card);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      border: 1px solid #e2e8f0;
+      overflow: hidden;
+    }
+
+    .panel-header {
+      padding: 14px 20px;
+      background: #f8fafc;
+      border-bottom: 1px solid #e2e8f0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .panel-header h2 {
+      font-size: 1.08rem;
+      color: var(--primary);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn-reset {
+      background: #fee2e2;
+      color: #b91c1c;
+      border: 1px solid #fecaca;
+      padding: 6px 12px;
+      border-radius: 8px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .btn-reset:hover {
+      background: #fecaca;
+    }
+
+    /* LAB STAGE (VISUAL BENCH) */
+    .lab-stage {
+      position: relative;
+      height: 390px;
+      background: radial-gradient(circle at 50% 35%, #ffffff 0%, #f1f5f9 75%, #e2e8f0 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-end;
+      padding-bottom: 34px;
+      overflow: hidden;
+      user-select: none;
+    }
+
+    .lab-bench-surface {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      height: 36px;
+      background: linear-gradient(180deg, #94a3b8 0%, #64748b 100%);
+      border-top: 3px solid #cbd5e1;
+    }
+
+    .status-pill {
+      position: absolute;
+      top: 14px;
+      left: 16px;
+      background: rgba(15, 23, 42, 0.82);
+      color: #fff;
+      padding: 6px 14px;
+      border-radius: 99px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      backdrop-filter: blur(4px);
+      z-index: 10;
+    }
+
+    .temp-badge {
+      position: absolute;
+      top: 14px;
+      right: 16px;
+      background: #fff7ed;
+      color: #c2410c;
+      border: 1px solid #fed7aa;
+      padding: 5px 12px;
+      border-radius: 99px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      display: none;
+      z-index: 10;
+    }
+
+    /* DROPPER */
+    .dropper-wrapper {
+      position: absolute;
+      top: 34px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      z-index: 8;
+      transition: transform 0.25s ease;
+    }
+
+    .dropper-wrapper.squeezing {
+      transform: translateX(-50%) translateY(6px);
+    }
+
+    .dropper-bulb {
+      width: 24px;
+      height: 32px;
+      background: #334155;
+      border-radius: 12px 12px 4px 4px;
+      transition: transform 0.2s;
+    }
+
+    .dropper-wrapper.squeezing .dropper-bulb {
+      transform: scaleX(0.82) scaleY(1.06);
+    }
+
+    .dropper-glass {
+      width: 10px;
+      height: 44px;
+      background: rgba(255, 255, 255, 0.75);
+      border: 1.5px solid #94a3b8;
+      border-top: none;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .dropper-tip {
+      width: 4px;
+      height: 12px;
+      background: rgba(255, 255, 255, 0.85);
+      border: 1.5px solid #94a3b8;
+      border-top: none;
+      border-radius: 0 0 3px 3px;
+    }
+
+    .falling-drop {
+      position: absolute;
+      top: 124px;
+      left: 50%;
+      width: 12px;
+      height: 16px;
+      margin-left: -6px;
+      border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+      opacity: 0;
+      z-index: 7;
+      pointer-events: none;
+    }
+
+    @keyframes dropFall {
+      0% {
+        transform: translateY(0) scale(0.7);
+        opacity: 0.95;
+      }
+      80% {
+        transform: translateY(115px) scale(1);
+        opacity: 0.95;
+      }
+      100% {
+        transform: translateY(135px) scale(1.3, 0.5);
+        opacity: 0;
+      }
+    }
+
+    .falling-drop.animate {
+      animation: dropFall 0.55s cubic-bezier(0.4, 0, 0.8, 1) forwards;
+    }
+
+    /* TEST TUBE & RACK */
+    .tube-assembly {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      z-index: 5;
+    }
+
+    .test-tube {
+      width: 76px;
+      height: 215px;
+      border: 3px solid rgba(100, 116, 139, 0.75);
+      border-top: none;
+      border-radius: 0 0 38px 38px;
+      background: linear-gradient(90deg, rgba(255,255,255,0.65) 0%, rgba(255,255,255,0.18) 35%, rgba(255,255,255,0.45) 100%);
+      position: relative;
+      overflow: hidden;
+      box-shadow: inset 0 -6px 14px rgba(0,0,0,0.06), 0 8px 18px rgba(15, 23, 42, 0.1);
+    }
+
+    .tube-rim {
+      width: 88px;
+      height: 8px;
+      border: 2.5px solid rgba(100, 116, 139, 0.85);
+      border-radius: 6px;
+      background: rgba(255, 255, 255, 0.85);
+      margin-bottom: -2px;
+      z-index: 6;
+    }
+
+    /* Graduation lines */
+    .graduations {
+      position: absolute;
+      right: 6px;
+      top: 28px;
+      bottom: 42px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      z-index: 6;
+      pointer-events: none;
+    }
+
+    .grad-line {
+      width: 12px;
+      height: 1.5px;
+      background: rgba(71, 85, 105, 0.45);
+    }
+
+    .grad-line.short {
+      width: 7px;
+      align-self: flex-end;
+    }
+
+    /* Liquid inside test tube */
+    .liquid {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      height: 56%;
+      background-color: rgba(226, 232, 240, 0.45);
+      transition: background-color 0.9s ease, height 0.5s ease;
+      z-index: 2;
+    }
+
+    .liquid::before {
+      content: "";
+      position: absolute;
+      top: -5px;
+      left: 0;
+      width: 100%;
+      height: 10px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.45);
+    }
+
+    /* Litmus paper strip inside tube */
+    .litmus-strip {
+      position: absolute;
+      top: -120px;
+      left: 50%;
+      width: 16px;
+      height: 135px;
+      margin-left: -8px;
+      background: #c084fc;
+      border: 1px solid rgba(0,0,0,0.15);
+      border-radius: 2px;
+      transition: top 0.7s ease;
+      z-index: 4;
+      overflow: hidden;
+    }
+
+    .litmus-strip.dipped {
+      top: 42px;
+    }
+
+    .litmus-bottom {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      height: 55%;
+      background: #c084fc;
+      transition: background-color 0.7s ease;
+    }
+
+    /* Iron nail for Station 4 */
+    .iron-nail {
+      position: absolute;
+      top: -160px;
+      left: 50%;
+      width: 12px;
+      height: 155px;
+      margin-left: -6px;
+      transform: rotate(8deg);
+      transition: top 0.8s cubic-bezier(0.34, 1.56, 0.64, 1);
+      z-index: 4;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .iron-nail.immersed {
+      top: 44px;
+    }
+
+    .nail-head {
+      width: 22px;
+      height: 5px;
+      background: #64748b;
+      border-radius: 2px;
+    }
+
+    .nail-shaft {
+      width: 9px;
+      height: 138px;
+      background: linear-gradient(90deg, #94a3b8, #cbd5e1, #475569);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .nail-tip {
+      width: 0;
+      height: 0;
+      border-left: 4.5px solid transparent;
+      border-right: 4.5px solid transparent;
+      border-top: 12px solid #475569;
+      position: relative;
+    }
+
+    .copper-coating {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      height: 68%;
+      background: linear-gradient(90deg, #b45309, #ea580c, #9a3412);
+      opacity: 0;
+      transition: opacity 0.8s ease;
+    }
+
+    .copper-tip-overlay {
+      position: absolute;
+      top: -12px;
+      left: -4.5px;
+      width: 0;
+      height: 0;
+      border-left: 4.5px solid transparent;
+      border-right: 4.5px solid transparent;
+      border-top: 12px solid #c2410c;
+      opacity: 0;
+      transition: opacity 0.8s ease;
+    }
+
+    /* Precipitate layer & particles */
+    .precipitate-layer {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      height: 0%;
+      border-radius: 0 0 35px 35px;
+      transition: height 1.4s ease, background-color 0.6s ease;
+      z-index: 3;
+      opacity: 0.95;
+    }
+
+    .particle-container {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 3;
+    }
+
+    .floc {
+      position: absolute;
+      border-radius: 50%;
+      animation: settleDown 1.6s ease-in forwards;
+    }
+
+    @keyframes settleDown {
+      0% {
+        transform: translateY(0) scale(0.6);
+        opacity: 0.9;
+      }
+      100% {
+        transform: translateY(85px) scale(1.1);
+        opacity: 0.2;
+      }
+    }
+
+    /* Alcohol Lamp for Station 5 */
+    .alcohol-lamp {
+      position: absolute;
+      bottom: 34px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      z-index: 6;
+    }
+
+    .lamp-flame {
+      width: 18px;
+      height: 30px;
+      background: radial-gradient(circle at 50% 75%, #fef08a 10%, #f97316 60%, #dc2626 100%);
+      border-radius: 50% 50% 35% 35% / 65% 65% 35% 35%;
+      box-shadow: 0 0 16px #f97316;
+      animation: flicker 0.25s infinite alternate;
+      margin-bottom: -2px;
+    }
+
+    @keyframes flicker {
+      from { transform: scale(0.95) rotate(-2deg); }
+      to { transform: scale(1.06) rotate(2deg); }
+    }
+
+    .lamp-wick {
+      width: 6px;
+      height: 8px;
+      background: #1e293b;
+    }
+
+    .lamp-body {
+      width: 54px;
+      height: 32px;
+      background: rgba(186, 230, 253, 0.8);
+      border: 2px solid #64748b;
+      border-radius: 14px 14px 6px 6px;
+    }
+
+    /* CONTROLS AREA */
+    .controls-box {
+      padding: 18px 20px;
+      background: #ffffff;
+      border-top: 1px solid #e2e8f0;
+    }
+
+    .control-group-title {
+      font-size: 0.85rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 10px;
+      letter-spacing: 0.4px;
+    }
+
+    .btn-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .action-btn {
+      padding: 10px 15px;
+      border-radius: 10px;
+      border: 1.5px solid #cbd5e1;
+      background: #f8fafc;
+      color: #0f172a;
+      font-size: 0.92rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .action-btn:hover:not(:disabled) {
+      background: #eff6ff;
+      border-color: var(--primary-light);
+      color: var(--primary);
+      transform: translateY(-1px);
+    }
+
+    .action-btn.selected {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #ffffff;
+    }
+
+    .action-btn:disabled {
+      opacity: 0.48;
+      cursor: not-allowed;
+    }
+
+    .color-dot {
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      border: 1px solid rgba(0,0,0,0.2);
+      display: inline-block;
+      flex-shrink: 0;
+    }
+
+    /* SLIDER FOR STATION 4 */
+    .slider-box {
+      margin-top: 14px;
+      padding: 12px 14px;
+      background: #f8fafc;
+      border-radius: 10px;
+      border: 1px solid #e2e8f0;
+      display: none;
+    }
+
+    .slider-box label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.9rem;
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--primary);
+      cursor: pointer;
+    }
+
+    /* PH SCALE BAR FOR STATION 2 */
+    .ph-scale-wrapper {
+      margin-top: 14px;
+      display: none;
+    }
+
+    .ph-bar {
+      display: grid;
+      grid-template-columns: repeat(14, 1fr);
+      border-radius: 8px;
+      overflow: hidden;
+      border: 1px solid #94a3b8;
+      height: 28px;
+    }
+
+    .ph-cell {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: #fff;
+      text-shadow: 0 1px 2px rgba(0,0,0,0.5);
+      transition: transform 0.2s;
+    }
+
+    .ph-cell.active-ph {
+      outline: 3px solid #0f172a;
+      z-index: 2;
+      transform: scaleY(1.18);
+    }
+
+    .ph-labels {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-top: 4px;
+      font-weight: 600;
+    }
+
+    /* RIGHT PANEL: EXPLANATION */
+    .info-body {
+      padding: 18px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .info-card {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      padding: 14px;
+    }
+
+    .info-card h3 {
+      font-size: 0.86rem;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+      color: var(--primary);
+      margin-bottom: 6px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .info-card p {
+      font-size: 0.95rem;
+      color: #334155;
+    }
+
+    .equation-box {
+      background: #0f172a;
+      color: #38bdf8;
+      font-family: 'Cambria Math', 'Times New Roman', serif;
+      font-size: 1.15rem;
+      font-weight: 700;
+      padding: 14px 16px;
+      border-radius: 10px;
+      text-align: center;
+      letter-spacing: 0.5px;
+      border-left: 5px solid #38bdf8;
+    }
+
+    .equation-box sub {
+      font-size: 0.78rem;
+    }
+
+    .phenomenon-highlight {
+      background: #eff6ff;
+      border-left: 4px solid var(--primary);
+      padding: 12px 14px;
+      border-radius: 0 10px 10px 0;
+      font-size: 0.95rem;
+      color: #1e3a8a;
+      font-weight: 500;
+    }
+
+    .safety-note {
+      background: #fef2f2;
+      border: 1px solid #fecaca;
+      border-radius: 10px;
+      padding: 11px 14px;
+      font-size: 0.86rem;
+      color: #991b1b;
+    }
+
+    /* QUIZ MODAL */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.65);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 999;
+      backdrop-filter: blur(3px);
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-card {
+      background: #fff;
+      width: 100%;
+      max-width: 680px;
+      max-height: 90vh;
+      border-radius: 16px;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.3);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .modal-header {
+      padding: 16px 20px;
+      background: var(--primary);
+      color: #fff;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .modal-close {
+      background: transparent;
+      border: none;
+      color: #fff;
+      font-size: 1.5rem;
+      cursor: pointer;
+      line-height: 1;
+    }
+
+    .modal-body {
+      padding: 20px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .q-item {
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      padding: 14px;
+      background: #f8fafc;
+    }
+
+    .q-title {
+      font-weight: 700;
+      margin-bottom: 10px;
+      color: #0f172a;
+    }
+
+    .q-options {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .q-opt {
+      padding: 8px 12px;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      background: #fff;
+      text-align: left;
+      cursor: pointer;
+      font-size: 0.92rem;
+      transition: 0.15s;
+    }
+
+    .q-opt:hover {
+      background: #f1f5f9;
+    }
+
+    .q-opt.correct {
+      background: #dcfce7;
+      border-color: #16a34a;
+      color: #14532d;
+      font-weight: 700;
+    }
+
+    .q-opt.wrong {
+      background: #fee2e2;
+      border-color: #dc2626;
+      color: #7f1d1d;
+    }
+
+    .q-feedback {
+      margin-top: 8px;
+      font-size: 0.86rem;
+      font-weight: 600;
+      display: none;
+    }
+
+    footer {
+      text-align: center;
+      padding: 16px;
+      color: var(--muted);
+      font-size: 0.85rem;
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <div class="brand">
+      <div class="brand-icon">🧪</div>
+      <div>
+        <h1>PHÒNG THÍ NGHIỆM ẢO: SẮC MÀU HÓA HỌC</h1>
+        <p>Sản phẩm minh họa Chuyên đề STEM KHTN – Trường THCS Kiên Lương</p>
+      </div>
+    </div>
+    <div class="header-actions">
+      <button class="btn-header quiz-trigger" onclick="openQuiz()">🎯 Mini-Game Trắc Nghiệm</button>
+      <button class="btn-header" onclick="toggleFullscreen()">⛶ Toàn màn hình</button>
+    </div>
+  </div>
+</header>
+
+<div class="container">
+  <!-- 5 STATION TABS -->
+  <nav class="station-nav" id="stationNav">
+    <button class="tab-btn active" onclick="selectStation(0)">
+      <span class="tab-badge">Trạm 1</span>
+      <span class="tab-title">Chỉ thị màu & Trung hòa</span>
+    </button>
+    <button class="tab-btn" onclick="selectStation(1)">
+      <span class="tab-badge">Trạm 2</span>
+      <span class="tab-title">Bắp cải tím & Thang pH</span>
+    </button>
+    <button class="tab-btn" onclick="selectStation(2)">
+      <span class="tab-badge">Trạm 3</span>
+      <span class="tab-title">Tạo kết tủa có màu</span>
+    </button>
+    <button class="tab-btn" onclick="selectStation(3)">
+      <span class="tab-badge">Trạm 4</span>
+      <span class="tab-title">Kim loại đẩy kim loại</span>
+    </button>
+    <button class="tab-btn" onclick="selectStation(4)">
+      <span class="tab-badge">Trạm 5</span>
+      <span class="tab-title">Nhận biết tinh bột (I₂)</span>
+    </button>
+  </nav>
+
+  <!-- WORKSPACE -->
+  <div class="workspace">
+    <!-- LEFT: VISUAL LAB BENCH -->
+    <div class="panel">
+      <div class="panel-header">
+        <h2 id="stationHeading">🔬 Trạm 1: Chất chỉ thị màu & Phản ứng trung hòa</h2>
+        <button class="btn-reset" onclick="resetCurrentStation()">↺ Làm lại</button>
+      </div>
+
+      <div class="lab-stage" id="labStage">
+        <div class="status-pill" id="statusPill">Ống nghiệm đang chứa: Dung dịch HCl (không màu)</div>
+        <div class="temp-badge" id="tempBadge">🌡️ Nhiệt độ: 28°C</div>
+
+        <!-- Dropper -->
+        <div class="dropper-wrapper" id="dropper">
+          <div class="dropper-bulb"></div>
+          <div class="dropper-glass"></div>
+          <div class="dropper-tip"></div>
+        </div>
+        <div class="falling-drop" id="fallingDrop"></div>
+
+        <!-- Test Tube -->
+        <div class="tube-assembly" id="tubeAssembly">
+          <div class="tube-rim"></div>
+          <div class="test-tube">
+            <div class="graduations">
+              <div class="grad-line"></div>
+              <div class="grad-line short"></div>
+              <div class="grad-line"></div>
+              <div class="grad-line short"></div>
+              <div class="grad-line"></div>
+            </div>
+
+            <!-- Litmus paper -->
+            <div class="litmus-strip" id="litmusStrip">
+              <div class="litmus-bottom" id="litmusBottom"></div>
+            </div>
+
+            <!-- Iron nail -->
+            <div class="iron-nail" id="ironNail">
+              <div class="nail-head"></div>
+              <div class="nail-shaft">
+                <div class="copper-coating" id="copperCoating"></div>
+              </div>
+              <div class="nail-tip">
+                <div class="copper-tip-overlay" id="copperTipOverlay"></div>
+              </div>
+            </div>
+
+            <!-- Particles & Precipitate -->
+            <div class="particle-container" id="particleContainer"></div>
+            <div class="precipitate-layer" id="precipitateLayer"></div>
+
+            <!-- Liquid -->
+            <div class="liquid" id="liquid"></div>
+          </div>
+        </div>
+
+        <!-- Alcohol Lamp (Station 5) -->
+        <div class="alcohol-lamp" id="alcoholLamp">
+          <div class="lamp-flame"></div>
+          <div class="lamp-wick"></div>
+          <div class="lamp-body"></div>
+        </div>
+
+        <div class="lab-bench-surface"></div>
+      </div>
+
+      <!-- INTERACTIVE CONTROLS -->
+      <div class="controls-box">
+        <div class="control-group-title" id="controlTitle">Thao tác thí nghiệm:</div>
+        <div class="btn-grid" id="controlButtons"></div>
+
+        <!-- Station 2 pH Scale -->
+        <div class="ph-scale-wrapper" id="phScaleWrapper">
+          <div class="ph-bar" id="phBar"></div>
+          <div class="ph-labels">
+            <span>pH 1–3 (Axit mạnh: Đỏ)</span>
+            <span>pH 7 (Trung tính: Tím)</span>
+            <span>pH 11–14 (Bazơ mạnh: Vàng lục)</span>
+          </div>
+        </div>
+
+        <!-- Station 4 Time Slider -->
+        <div class="slider-box" id="sliderBox">
+          <label for="reactionSlider">
+            <span>⏱️ Thời gian ngâm đinh sắt trong CuSO₄:</span>
+            <span id="timeLabel" style="color: var(--primary);">0 phút</span>
+          </label>
+          <input type="range" id="reactionSlider" min="0" max="100" value="0" oninput="updateIronReaction(this.value)" />
+        </div>
+      </div>
+    </div>
+
+    <!-- RIGHT: SCIENTIFIC EXPLANATION -->
+    <div class="panel">
+      <div class="panel-header">
+        <h2>📘 Hồ Sơ Quan Sát & Giải Thích Khoa Học</h2>
+      </div>
+      <div class="info-body">
+        <div class="info-card">
+          <h3>1. Hóa chất & Chuẩn bị</h3>
+          <p id="infoSetup"></p>
+        </div>
+
+        <div class="phenomenon-highlight" id="infoPhenomenon"></div>
+
+        <div>
+          <div class="control-group-title" style="margin-bottom: 6px;">2. Phương trình hóa học minh họa</div>
+          <div class="equation-box" id="infoEquation"></div>
+        </div>
+
+        <div class="info-card">
+          <h3>3. Giải thích bản chất hóa học</h3>
+          <p id="infoExplanation"></p>
+        </div>
+
+        <div class="safety-note" id="infoSafety"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- QUIZ MODAL -->
+<div class="modal-backdrop" id="quizModal">
+  <div class="modal-card">
+    <div class="modal-header">
+      <h3>🎯 Mini-Game: Thử Tài Nhận Biết Sắc Màu Hóa Học</h3>
+      <button class="modal-close" onclick="closeQuiz()">&times;</button>
+    </div>
+    <div class="modal-body" id="quizBody"></div>
+  </div>
+</div>
+
+<footer>
+  Mô phỏng tương tác phục vụ Chuyên đề Giáo dục STEM Hóa học THCS • Hoạt động độc lập không cần kết nối Internet.
+</footer>
+
+<script>
+  let currentStation = 0;
+
+  // Station 1 state
+  let st1BaseSolution = 'HCl'; // 'HCl' or 'NaOH'
+  let st1Indicator = null;     // 'litmus' or 'phenol'
+
+  // Station 3 state
+  let st3Salt = 'CuSO4';       // 'CuSO4' or 'FeCl3'
+  let st3Reacted = false;
+
+  // Station 4 state
+  let st4NailIn = false;
+
+  // Station 5 state
+  let st5HasIodine = false;
+  let st5Heated = false;
+
+  const phColors = [
+    { ph: 1, color: '#dc2626' },
+    { ph: 2, color: '#ef4444' },
+    { ph: 3, color: '#f43f5e' },
+    { ph: 4, color: '#ec4899' },
+    { ph: 5, color: '#d946ef' },
+    { ph: 6, color: '#a855f7' },
+    { ph: 7, color: '#7e22ce' },
+    { ph: 8, color: '#3b82f6' },
+    { ph: 9, color: '#0ea5e9' },
+    { ph: 10, color: '#14b8a6' },
+    { ph: 11, color: '#10b981' },
+    { ph: 12, color: '#22c55e' },
+    { ph: 13, color: '#84cc16' },
+    { ph: 14, color: '#eab308' }
+  ];
+
+  function initPhBar() {
+    const bar = document.getElementById('phBar');
+    bar.innerHTML = '';
+    phColors.forEach(item => {
+      const div = document.createElement('div');
+      div.className = 'ph-cell';
+      div.id = 'ph-cell-' + item.ph;
+      div.style.backgroundColor = item.color;
+      div.textContent = item.ph;
+      bar.appendChild(div);
+    });
+  }
+
+  function highlightPh(phVal) {
+    document.querySelectorAll('.ph-cell').forEach(el => el.classList.remove('active-ph'));
+    const target = document.getElementById('ph-cell-' + phVal);
+    if (target) target.classList.add('active-ph');
+  }
+
+  function triggerDrop(dropColor, callback) {
+    const dropper = document.getElementById('dropper');
+    const drop = document.getElementById('fallingDrop');
+    drop.style.backgroundColor = dropColor;
+    dropper.classList.add('squeezing');
+    drop.classList.remove('animate');
+    void drop.offsetWidth; // trigger reflow
+    drop.classList.add('animate');
+
+    setTimeout(() => {
+      dropper.classList.remove('squeezing');
+    }, 280);
+
+    setTimeout(() => {
+      if (callback) callback();
+    }, 450);
+  }
+
+  function spawnParticles(color, count = 26) {
+    const container = document.getElementById('particleContainer');
+    container.innerHTML = '';
+    for (let i = 0; i < count; i++) {
+      const floc = document.createElement('div');
+      floc.className = 'floc';
+      const size = 4 + Math.random() * 6;
+      floc.style.width = size + 'px';
+      floc.style.height = size + 'px';
+      floc.style.backgroundColor = color;
+      floc.style.left = (8 + Math.random() * 54) + 'px';
+      floc.style.top = (95 + Math.random() * 45) + 'px';
+      floc.style.animationDelay = (Math.random() * 0.4) + 's';
+      container.appendChild(floc);
+    }
+  }
+
+  function clearVisualEffects() {
+    document.getElementById('litmusStrip').classList.remove('dipped');
+    document.getElementById('litmusBottom').style.backgroundColor = '#c084fc';
+    document.getElementById('ironNail').classList.remove('immersed');
+    document.getElementById('copperCoating').style.opacity = '0';
+    document.getElementById('copperTipOverlay').style.opacity = '0';
+    document.getElementById('precipitateLayer').style.height = '0%';
+    document.getElementById('particleContainer').innerHTML = '';
+    document.getElementById('alcoholLamp').style.display = 'none';
+    document.getElementById('tempBadge').style.display = 'none';
+    document.getElementById('phScaleWrapper').style.display = 'none';
+    document.getElementById('sliderBox').style.display = 'none';
+    document.getElementById('tubeAssembly').style.marginBottom = '0px';
+    document.getElementById('dropper').style.display = 'flex';
+  }
+
+  function selectStation(idx) {
+    currentStation = idx;
+    document.querySelectorAll('.tab-btn').forEach((btn, i) => {
+      btn.classList.toggle('active', i === idx);
+    });
+    resetCurrentStation();
+  }
+
+  function resetCurrentStation() {
+    clearVisualEffects();
+    const liquid = document.getElementById('liquid');
+    const btns = document.getElementById('controlButtons');
+    const status = document.getElementById('statusPill');
+
+    if (currentStation === 0) {
+      // TRẠM 1: CHẤT CHỈ THỊ & TRUNG HÒA
+      st1BaseSolution = 'HCl';
+      st1Indicator = null;
+      document.getElementById('stationHeading').textContent = '🔬 Trạm 1: Chất chỉ thị màu & Phản ứng trung hòa';
+      liquid.style.backgroundColor = 'rgba(226, 232, 240, 0.45)';
+      status.textContent = 'Ống nghiệm chứa: Dung dịch axit HCl 0,1M (không màu)';
+
+      btns.innerHTML = `
+        <button class="action-btn selected" id="btnHCl" onclick="st1ChooseBase('HCl')">1A. Chọn dung dịch HCl</button>
+        <button class="action-btn" id="btnNaOH" onclick="st1ChooseBase('NaOH')">1B. Chọn dung dịch NaOH</button>
+        <button class="action-btn" onclick="st1TestLitmus()"><span class="color-dot" style="background:#a855f7"></span>Nhúng giấy Quỳ tím</button>
+        <button class="action-btn" onclick="st1TestPhenol()"><span class="color-dot" style="background:#f8fafc"></span>Nhỏ Phenolphthalein</button>
+        <button class="action-btn" id="btnNeutralize" onclick="st1Neutralize()" disabled>⚖️ Nhỏ axit HCl trung hòa</button>
+      `;
+
+      document.getElementById('infoSetup').textContent = 'Hai ống nghiệm chứa riêng biệt dung dịch axit HCl 0,1M và dung dịch bazơ NaOH 0,1M (đều trong suốt, không màu), giấy quỳ tím và lọ dung dịch Phenolphthalein.';
+      document.getElementById('infoPhenomenon').textContent = '👉 Hãy chọn dung dịch nền (HCl hoặc NaOH), sau đó thử nhúng giấy quỳ tím hoặc nhỏ Phenolphthalein để quan sát sự đổi màu!';
+      document.getElementById('infoEquation').innerHTML = 'HCl + NaOH &rarr; NaCl + H<sub>2</sub>O';
+      document.getElementById('infoExplanation').textContent = 'Chất chỉ thị màu thay đổi màu sắc đặc trưng theo môi trường: Quỳ tím hóa đỏ trong axit và hóa xanh trong bazơ; Phenolphthalein không màu trong axit/trung tính nhưng chuyển hồng cánh sen trong môi trường bazơ. Khi nhỏ đủ axit vào bazơ xảy ra phản ứng trung hòa làm mất màu hồng.';
+      document.getElementById('infoSafety').textContent = '⚠️ An toàn: Đeo găng tay và kính bảo hộ khi thao tác với HCl và NaOH; lấy hóa chất bằng ống nhỏ giọt.';
+    }
+
+    else if (currentStation === 1) {
+      // TRẠM 2: BẮP CẢI TÍM
+      document.getElementById('stationHeading').textContent = '🥬 Trạm 2: Chất chỉ thị tự nhiên từ Bắp cải tím';
+      document.getElementById('phScaleWrapper').style.display = 'block';
+      highlightPh(7);
+      liquid.style.backgroundColor = 'rgba(126, 34, 206, 0.82)';
+      status.textContent = 'Ống nghiệm chứa: Nước cốt bắp cải tím nguyên chất (pH = 7)';
+
+      btns.innerHTML = `
+        <button class="action-btn" onclick="st2AddSample('lemon')"><span class="color-dot" style="background:#ef4444"></span>Nhỏ nước cốt chanh (Axit)</button>
+        <button class="action-btn" onclick="st2AddSample('vinegar')"><span class="color-dot" style="background:#ec4899"></span>Nhỏ giấm ăn (Axit yếu)</button>
+        <button class="action-btn" onclick="st2AddSample('water')"><span class="color-dot" style="background:#7e22ce"></span>Thêm nước lọc (Trung tính)</button>
+        <button class="action-btn" onclick="st2AddSample('soap')"><span class="color-dot" style="background:#10b981"></span>Nhỏ nước xà phòng (Bazơ nhẹ)</button>
+        <button class="action-btn" onclick="st2AddSample('naoh')"><span class="color-dot" style="background:#eab308"></span>Nhỏ NaOH loãng (Bazơ mạnh)</button>
+      `;
+
+      document.getElementById('infoSetup').textContent = 'Dịch chiết từ lá bắp cải tím tươi (màu tím đặc trưng, môi trường trung tính pH = 7) cùng các mẫu dung dịch quen thuộc: nước chanh, giấm ăn, nước lọc, nước xà phòng, NaOH loãng.';
+      document.getElementById('infoPhenomenon').textContent = '👉 Hãy nhỏ từng mẫu dung dịch vào ống nghiệm chứa nước cốt bắp cải tím để khám phá dải màu cầu vồng theo thang pH!';
+      document.getElementById('infoEquation').innerHTML = 'Anthocyanin (Tím) + H<sup>+</sup> / OH<sup>&minus;</sup> &rarr; Đổi cấu trúc màu';
+      document.getElementById('infoExplanation').textContent = 'Trong bắp cải tím (và hoa đậu biếc) có chứa sắc tố tự nhiên Anthocyanin. Khi nồng độ ion H⁺ (axit) hoặc OH⁻ (bazơ) thay đổi, phân tử Anthocyanin biến đổi cấu trúc hóa học thuận nghịch, tạo ra dải màu từ đỏ hồng (axit) sang tím (trung tính) và xanh lục – vàng (bazơ).';
+      document.getElementById('infoSafety').textContent = '🌿 Thí nghiệm xanh: Nguyên liệu tự nhiên an toàn, thân thiện môi trường, có thể ứng dụng chế tạo giấy thử pH.';
+    }
+
+    else if (currentStation === 2) {
+      // TRẠM 3: TẠO KẾT TỦA CÓ MÀU
+      st3Salt = 'CuSO4';
+      st3Reacted = false;
+      document.getElementById('stationHeading').textContent = '💎 Trạm 3: Phản ứng trao đổi tạo kết tủa có màu';
+      liquid.style.backgroundColor = 'rgba(56, 189, 248, 0.55)';
+      status.textContent = 'Ống nghiệm chứa: Dung dịch CuSO₄ (màu xanh lam nhạt trong suốt)';
+
+      btns.innerHTML = `
+        <button class="action-btn selected" id="btnCuSO4" onclick="st3ChooseSalt('CuSO4')"><span class="color-dot" style="background:#38bdf8"></span>Ống A: Dung dịch CuSO₄</button>
+        <button class="action-btn" id="btnFeCl3" onclick="st3ChooseSalt('FeCl3')"><span class="color-dot" style="background:#f59e0b"></span>Ống B: Dung dịch FeCl₃</button>
+        <button class="action-btn" id="btnAddNaOH3" onclick="st3React()"><span class="color-dot" style="background:#e2e8f0"></span>💧 Nhỏ dung dịch NaOH vào ống</button>
+      `;
+
+      document.getElementById('infoSetup').textContent = 'Hai ống nghiệm chứa dung dịch muối đồng(II) sunfat CuSO₄ (xanh lam nhạt) và dung dịch sắt(III) clorua FeCl₃ (vàng nâu), cùng lọ dung dịch NaOH 0,1M.';
+      document.getElementById('infoPhenomenon').textContent = '👉 Chọn ống nghiệm muối (CuSO₄ hoặc FeCl₃), sau đó bấm "Nhỏ dung dịch NaOH" để quan sát kết tủa keo màu đặc trưng xuất hiện và lắng xuống đáy.';
+      document.getElementById('infoEquation').innerHTML = 'CuSO<sub>4</sub> + 2NaOH &rarr; Cu(OH)<sub>2</sub>&darr; + Na<sub>2</sub>SO<sub>4</sub>';
+      document.getElementById('infoExplanation').textContent = 'Khi trộn dung dịch muối của kim loại chuyển tiếp với dung dịch kiềm (NaOH), xảy ra phản ứng trao đổi tạo thành bazơ không tan (kết tủa) có màu sắc rất đặc trưng: Cu(OH)₂ màu xanh lam đậm và Fe(OH)₃ màu nâu đỏ.';
+      document.getElementById('infoSafety').textContent = '⚠️ Thu gom chất thải: Không đổ dung dịch chứa muối đồng CuSO₄ và sắt FeCl₃ xuống bồn rửa; đổ vào bình thu hồi hóa chất.';
+    }
+
+    else if (currentStation === 3) {
+      // TRẠM 4: KIM LOẠI ĐẨY KIM LOẠI
+      st4NailIn = false;
+      document.getElementById('stationHeading').textContent = '🔩 Trạm 4: Phản ứng kim loại đẩy kim loại (Fe + CuSO₄)';
+      document.getElementById('dropper').style.display = 'none';
+      document.getElementById('sliderBox').style.display = 'block';
+      document.getElementById('reactionSlider').value = 0;
+      document.getElementById('reactionSlider').disabled = true;
+      document.getElementById('timeLabel').textContent = '0 phút';
+      liquid.style.backgroundColor = 'rgba(2, 132, 199, 0.78)';
+      status.textContent = 'Ống nghiệm chứa: Dung dịch CuSO₄ (xanh lam đậm) & Đinh sắt sạch';
+
+      btns.innerHTML = `
+        <button class="action-btn" id="btnDropNail" onclick="st4ImmerseNail()">🔩 Thả đinh sắt (Fe) vào ống nghiệm</button>
+        <button class="action-btn" id="btnAutoPlay4" onclick="st4AutoSimulate()" disabled>⏩ Chạy tự động quá trình (15 phút)</button>
+      `;
+
+      document.getElementById('infoSetup').textContent = 'Ống nghiệm chứa dung dịch CuSO₄ màu xanh lam và một chiếc đinh sắt (Fe) đã được đánh sạch lớp gỉ bên ngoài.';
+      document.getElementById('infoPhenomenon').textContent = '👉 Bấm "Thả đinh sắt (Fe) vào ống nghiệm", sau đó kéo thanh thời gian (hoặc bấm chạy tự động) để theo dõi sự đổi màu của dung dịch và đinh sắt.';
+      document.getElementById('infoEquation').innerHTML = 'Fe + CuSO<sub>4</sub> &rarr; FeSO<sub>4</sub> + Cu&darr;';
+      document.getElementById('infoExplanation').textContent = 'Trong dãy hoạt động hóa học, sắt (Fe) đứng trước đồng (Cu) nên hoạt động hóa học mạnh hơn. Sắt đẩy đồng ra khỏi dung dịch muối CuSO₄: kim loại đồng màu đỏ gạch bám ngoài đinh sắt, còn dung dịch xanh lam của CuSO₄ nhạt dần chuyển sang màu xanh lục rất nhạt của FeSO₄.';
+      document.getElementById('infoSafety').textContent = '💡 Mẹo thực hành: Phải dùng giấy nhám đánh sạch lớp oxit gỉ trên đinh sắt trước khi ngâm thì phản ứng mới xảy ra nhanh và rõ.';
+    }
+
+    else if (currentStation === 4) {
+      // TRẠM 5: NHẬN BIẾT TINH BỘT BẰNG IỐT
+      st5HasIodine = false;
+      st5Heated = false;
+      document.getElementById('stationHeading').textContent = '🥔 Trạm 5: Phản ứng nhận biết tinh bột bằng dung dịch Iốt';
+      document.getElementById('tempBadge').style.display = 'block';
+      document.getElementById('tempBadge').textContent = '🌡️ Nhiệt độ: 28°C (Thường)';
+      liquid.style.backgroundColor = 'rgba(241, 245, 249, 0.88)';
+      status.textContent = 'Ống nghiệm chứa: Dung dịch hồ tinh bột (trắng mờ)';
+
+      btns.innerHTML = `
+        <button class="action-btn" id="btnAddIodine" onclick="st5AddIodine()"><span class="color-dot" style="background:#b45309"></span>💧 Nhỏ dung dịch Iốt (I₂)</button>
+        <button class="action-btn" id="btnHeat5" onclick="st5Heat()" disabled>🔥 Hơ nóng trên đèn cồn</button>
+        <button class="action-btn" id="btnCool5" onclick="st5Cool()" disabled>❄️ Để nguội tự nhiên</button>
+      `;
+
+      document.getElementById('infoSetup').textContent = 'Ống nghiệm chứa hồ tinh bột loãng (hoặc lát khoai tây/cơm nguội), lọ dung dịch Iốt (I₂) màu nâu vàng và đèn cồn.';
+      document.getElementById('infoPhenomenon').textContent = '👉 Nhỏ vài giọt dung dịch Iốt vào hồ tinh bột, sau đó thử hơ nóng và để nguội để quan sát hiện tượng đổi màu thuận nghịch thú vị!';
+      document.getElementById('infoEquation').innerHTML = 'Hồ tinh bột + I<sub>2</sub> (nâu vàng) &#8652; Phức chất màu xanh tím';
+      document.getElementById('infoExplanation').textContent = 'Phân tử tinh bột có cấu trúc mạch xoắn lò xo. Khi nhỏ Iốt vào, các phân tử I₂ chui vào bên trong lòng ống xoắn của tinh bột tạo hợp chất hấp phụ có màu xanh tím đặc trưng. Khi đun nóng, mạch xoắn duỗi ra giải phóng I₂ làm mất màu; khi để nguội mạch xoắn co lại như cũ nên màu xanh tím hiện trở lại.';
+      document.getElementById('infoSafety').textContent = '🔥 An toàn nhiệt: Khi hơ nóng ống nghiệm trên đèn cồn, cần hơ đều dọc thân ống và hướng miệng ống về phía không có người.';
+    }
+  }
+
+  /* ===== STATION 1 HANDLERS ===== */
+  function st1ChooseBase(type) {
+    st1BaseSolution = type;
+    st1Indicator = null;
+    document.getElementById('litmusStrip').classList.remove('dipped');
+    document.getElementById('litmusBottom').style.backgroundColor = '#c084fc';
+    document.getElementById('liquid').style.backgroundColor = 'rgba(226, 232, 240, 0.45)';
+    document.getElementById('btnHCl').classList.toggle('selected', type === 'HCl');
+    document.getElementById('btnNaOH').classList.toggle('selected', type === 'NaOH');
+    document.getElementById('btnNeutralize').disabled = true;
+
+    if (type === 'HCl') {
+      document.getElementById('statusPill').textContent = 'Ống nghiệm chứa: Dung dịch axit HCl 0,1M (không màu)';
+      document.getElementById('infoPhenomenon').textContent = '👉 Đã chọn dung dịch axit HCl. Hãy nhúng giấy Quỳ tím hoặc nhỏ Phenolphthalein để kiểm tra.';
+    } else {
+      document.getElementById('statusPill').textContent = 'Ống nghiệm chứa: Dung dịch bazơ NaOH 0,1M (không màu)';
+      document.getElementById('infoPhenomenon').textContent = '👉 Đã chọn dung dịch bazơ NaOH. Hãy nhúng giấy Quỳ tím hoặc nhỏ Phenolphthalein để kiểm tra.';
+    }
+  }
+
+  function st1TestLitmus() {
+    st1Indicator = 'litmus';
+    document.getElementById('btnNeutralize').disabled = true;
+    const strip = document.getElementById('litmusStrip');
+    const bottom = document.getElementById('litmusBottom');
+    strip.classList.remove('dipped');
+    bottom.style.backgroundColor = '#c084fc';
+    void strip.offsetWidth;
+    strip.classList.add('dipped');
+
+    setTimeout(() => {
+      if (st1BaseSolution === 'HCl') {
+        bottom.style.backgroundColor = '#ef4444';
+        document.getElementById('statusPill').textContent = 'Hiện tượng: Giấy Quỳ tím chuyển sang màu ĐỎ (môi trường axit)';
+        document.getElementById('infoPhenomenon').textContent = '✅ Kết quả: Giấy quỳ tím chuyển sang màu ĐỎ chứng tỏ dung dịch có tính axit (HCl).';
+      } else {
+        bottom.style.backgroundColor = '#2563eb';
+        document.getElementById('statusPill').textContent = 'Hiện tượng: Giấy Quỳ tím chuyển sang màu XANH (môi trường bazơ)';
+        document.getElementById('infoPhenomenon').textContent = '✅ Kết quả: Giấy quỳ tím chuyển sang màu XANH chứng tỏ dung dịch có tính bazơ (NaOH).';
+      }
+    }, 450);
+  }
+
+  function st1TestPhenol() {
+    st1Indicator = 'phenol';
+    document.getElementById('litmusStrip').classList.remove('dipped');
+    triggerDrop('rgba(255,255,255,0.9)', () => {
+      if (st1BaseSolution === 'HCl') {
+        document.getElementById('liquid').style.backgroundColor = 'rgba(226, 232, 240, 0.45)';
+        document.getElementById('statusPill').textContent = 'Hiện tượng: Phenolphthalein KHÔNG ĐỔI MÀU trong axit HCl';
+        document.getElementById('infoPhenomenon').textContent = '✅ Kết quả: Dung dịch vẫn trong suốt không màu (Phenolphthalein không đổi màu trong môi trường axit).';
+        document.getElementById('btnNeutralize').disabled = true;
+      } else {
+        document.getElementById('liquid').style.backgroundColor = 'rgba(236, 72, 153, 0.78)';
+        document.getElementById('statusPill').textContent = 'Hiện tượng: Dung dịch chuyển sang màu HỒNG CÁNH SEN!';
+        document.getElementById('infoPhenomenon').textContent = '✅ Kết quả: Phenolphthalein hóa HỒNG CÁNH SEN trong dung dịch bazơ NaOH. Bấm nút "Nhỏ axit HCl trung hòa" để xem điều kỳ diệu!';
+        document.getElementById('btnNeutralize').disabled = false;
+      }
+    });
+  }
+
+  function st1Neutralize() {
+    triggerDrop('rgba(226,232,240,0.9)', () => {
+      document.getElementById('liquid').style.backgroundColor = 'rgba(226, 232, 240, 0.45)';
+      document.getElementById('statusPill').textContent = 'Phản ứng trung hòa: Màu hồng biến mất, dung dịch trở lại KHÔNG MÀU!';
+      document.getElementById('infoPhenomenon').textContent = '✅ Phản ứng trung hòa hoàn tất: HCl tác dụng hết với NaOH tạo muối NaCl và nước (môi trường trung tính pH = 7) nên Phenolphthalein mất màu hồng!';
+      document.getElementById('btnNeutralize').disabled = true;
+    });
+  }
+
+  /* ===== STATION 2 HANDLERS ===== */
+  function st2AddSample(sample) {
+    const configs = {
+      lemon: {
+        drop: '#fef08a',
+        liquid: 'rgba(239, 68, 68, 0.85)',
+        ph: 2,
+        status: 'Nước bắp cải tím + Chanh → Chuyển màu ĐỎ TƯƠI (Axit mạnh, pH ≈ 2)',
+        phenom: '✅ Nước cốt chanh chứa axit xitric làm dịch bắp cải tím chuyển ngay sang màu ĐỎ TƯƠI (pH ≈ 2).'
+      },
+      vinegar: {
+        drop: '#f8fafc',
+        liquid: 'rgba(236, 72, 153, 0.82)',
+        ph: 4,
+        status: 'Nước bắp cải tím + Giấm ăn → Chuyển màu HỒNG TÍM (Axit yếu, pH ≈ 4)',
+        phenom: '✅ Giấm ăn chứa axit axetic làm dịch bắp cải tím chuyển sang màu HỒNG TÍM (pH ≈ 4).'
+      },
+      water: {
+        drop: '#e0f2fe',
+        liquid: 'rgba(126, 34, 206, 0.82)',
+        ph: 7,
+        status: 'Nước bắp cải tím + Nước lọc → Giữ nguyên màu TÍM (Trung tính, pH = 7)',
+        phenom: '✅ Nước lọc có môi trường trung tính (pH = 7) nên dịch bắp cải tím giữ nguyên màu TÍM ban đầu.'
+      },
+      soap: {
+        drop: '#d1fae5',
+        liquid: 'rgba(16, 185, 129, 0.82)',
+        ph: 10,
+        status: 'Nước bắp cải tím + Nước xà phòng → Chuyển màu XANH LỤC (Bazơ nhẹ, pH ≈ 10)',
+        phenom: '✅ Nước xà phòng có tính kiềm nhẹ làm dịch bắp cải tím chuyển sang màu XANH LỤC (pH ≈ 10).'
+      },
+      naoh: {
+        drop: '#f8fafc',
+        liquid: 'rgba(234, 179, 8, 0.85)',
+        ph: 13,
+        status: 'Nước bắp cải tím + NaOH loãng → Chuyển màu VÀNG LỤC (Bazơ mạnh, pH ≈ 13)',
+        phenom: '✅ Dung dịch NaOH có tính bazơ mạnh làm dịch bắp cải tím chuyển sang màu VÀNG LỤC (pH ≈ 13).'
+      }
+    };
+
+    const cfg = configs[sample];
+    triggerDrop(cfg.drop, () => {
+      document.getElementById('liquid').style.backgroundColor = cfg.liquid;
+      document.getElementById('statusPill').textContent = cfg.status;
+      document.getElementById('infoPhenomenon').textContent = cfg.phenom;
+      highlightPh(cfg.ph);
+    });
+  }
+
+  /* ===== STATION 3 HANDLERS ===== */
+  function st3ChooseSalt(salt) {
+    st3Salt = salt;
+    st3Reacted = false;
+    document.getElementById('btnCuSO4').classList.toggle('selected', salt === 'CuSO4');
+    document.getElementById('btnFeCl3').classList.toggle('selected', salt === 'FeCl3');
+    document.getElementById('btnAddNaOH3').disabled = false;
+    document.getElementById('precipitateLayer').style.height = '0%';
+    document.getElementById('particleContainer').innerHTML = '';
+
+    if (salt === 'CuSO4') {
+      document.getElementById('liquid').style.backgroundColor = 'rgba(56, 189, 248, 0.55)';
+      document.getElementById('statusPill').textContent = 'Ống A chứa: Dung dịch CuSO₄ (màu xanh lam nhạt trong suốt)';
+      document.getElementById('infoEquation').innerHTML = 'CuSO<sub>4</sub> + 2NaOH &rarr; Cu(OH)<sub>2</sub>&darr; + Na<sub>2</sub>SO<sub>4</sub>';
+      document.getElementById('infoPhenomenon').textContent = '👉 Đã chọn ống A (CuSO₄). Bấm "Nhỏ dung dịch NaOH" để tạo kết tủa xanh lam!';
+    } else {
+      document.getElementById('liquid').style.backgroundColor = 'rgba(245, 158, 11, 0.62)';
+      document.getElementById('statusPill').textContent = 'Ống B chứa: Dung dịch FeCl₃ (màu vàng nâu trong suốt)';
+      document.getElementById('infoEquation').innerHTML = 'FeCl<sub>3</sub> + 3NaOH &rarr; Fe(OH)<sub>3</sub>&darr; + 3NaCl';
+      document.getElementById('infoPhenomenon').textContent = '👉 Đã chọn ống B (FeCl₃). Bấm "Nhỏ dung dịch NaOH" để tạo kết tủa nâu đỏ!';
+    }
+  }
+
+  function st3React() {
+    if (st3Reacted) return;
+    st3Reacted = true;
+    document.getElementById('btnAddNaOH3').disabled = true;
+
+    triggerDrop('#f8fafc', () => {
+      const precip = document.getElementById('precipitateLayer');
+      const liquid = document.getElementById('liquid');
+      if (st3Salt === 'CuSO4') {
+        spawnParticles('#0284c7', 30);
+        precip.style.backgroundColor = '#0369a1';
+        precip.style.height = '32%';
+        liquid.style.backgroundColor = 'rgba(186, 230, 253, 0.45)';
+        document.getElementById('statusPill').textContent = 'Kết quả: Xuất hiện kết tủa keo XANH LAM ĐẬM Cu(OH)₂ lắng xuống đáy!';
+        document.getElementById('infoPhenomenon').textContent = '✅ Phản ứng tạo kết tủa keo màu XANH LAM ĐẬM của đồng(II) hiđroxit Cu(OH)₂ lắng dần xuống đáy ống nghiệm.';
+      } else {
+        spawnParticles('#991b1b', 30);
+        precip.style.backgroundColor = '#7f1d1d';
+        precip.style.height = '34%';
+        liquid.style.backgroundColor = 'rgba(254, 243, 199, 0.45)';
+        document.getElementById('statusPill').textContent = 'Kết quả: Xuất hiện kết tủa keo NÂU ĐỎ Fe(OH)₃ lắng xuống đáy!';
+        document.getElementById('infoPhenomenon').textContent = '✅ Phản ứng tạo kết tủa keo màu NÂU ĐỎ của sắt(III) hiđroxit Fe(OH)₃ lắng dần xuống đáy ống nghiệm.';
+      }
+    });
+  }
+
+  /* ===== STATION 4 HANDLERS ===== */
+  function st4ImmerseNail() {
+    if (st4NailIn) return;
+    st4NailIn = true;
+    document.getElementById('ironNail').classList.add('immersed');
+    document.getElementById('btnDropNail').disabled = true;
+    document.getElementById('reactionSlider').disabled = false;
+    document.getElementById('btnAutoPlay4').disabled = false;
+    document.getElementById('statusPill').textContent = 'Đinh sắt đã ngập trong dung dịch CuSO₄ (0 phút). Hãy kéo thanh thời gian!';
+  }
+
+  function updateIronReaction(val) {
+    const progress = val / 100;
+    const minutes = Math.round(progress * 15);
+    document.getElementById('timeLabel').textContent = minutes + ' phút';
+
+    // Copper coating opacity increases
+    document.getElementById('copperCoating').style.opacity = progress.toFixed(2);
+    document.getElementById('copperTipOverlay').style.opacity = progress.toFixed(2);
+
+    // Liquid shifts from deep blue (2, 132, 199) to very pale greenish (167, 243, 208)
+    const r = Math.round(2 + (167 - 2) * progress);
+    const g = Math.round(132 + (243 - 132) * progress);
+    const b = Math.round(199 + (208 - 199) * progress);
+    const a = (0.78 - 0.33 * progress).toFixed(2);
+    document.getElementById('liquid').style.backgroundColor = `rgba(${r}, ${g}, ${b}, ${a})`;
+
+    if (progress < 0.2) {
+      document.getElementById('statusPill').textContent = `Thời gian ${minutes} phút: Bắt đầu có lớp đồng đỏ bám nhẹ lên đinh sắt`;
+    } else if (progress < 0.8) {
+      document.getElementById('statusPill').textContent = `Thời gian ${minutes} phút: Dung dịch xanh lam nhạt dần, đinh sắt phủ đồng đỏ gạch`;
+    } else {
+      document.getElementById('statusPill').textContent = `Thời gian ${minutes} phút: Dung dịch nhạt màu hẳn, kim loại Cu đỏ gạch bám dày ngoài đinh sắt!`;
+      document.getElementById('infoPhenomenon').textContent = '✅ Sau 15 phút: Kim loại đồng màu ĐỎ GẠCH bám chặt ngoài đinh sắt; dung dịch CuSO₄ xanh lam nhạt dần chuyển sang xanh lục rất nhạt (FeSO₄).';
+    }
+  }
+
+  function st4AutoSimulate() {
+    const slider = document.getElementById('reactionSlider');
+    document.getElementById('btnAutoPlay4').disabled = true;
+    let current = parseInt(slider.value, 10);
+    if (current >= 100) current = 0;
+
+    const timer = setInterval(() => {
+      if (currentStation !== 3 || !st4NailIn) {
+        clearInterval(timer);
+        return;
+      }
+      current += 2;
+      if (current >= 100) {
+        current = 100;
+        clearInterval(timer);
+        document.getElementById('btnAutoPlay4').disabled = false;
+      }
+      slider.value = current;
+      updateIronReaction(current);
+    }, 60);
+  }
+
+  /* ===== STATION 5 HANDLERS ===== */
+  function st5AddIodine() {
+    if (st5HasIodine) return;
+    st5HasIodine = true;
+    document.getElementById('btnAddIodine').disabled = true;
+
+    triggerDrop('#b45309', () => {
+      document.getElementById('liquid').style.backgroundColor = 'rgba(30, 27, 75, 0.92)';
+      document.getElementById('statusPill').textContent = 'Hiện tượng: Hồ tinh bột chuyển ngay sang màu XANH TÍM ĐẶC TRƯNG!';
+      document.getElementById('infoPhenomenon').textContent = '✅ Nhỏ Iốt (nâu vàng) vào hồ tinh bột tạo ngay phức chất màu XANH TÍM đặc trưng. Hãy bấm "Hơ nóng trên đèn cồn" để quan sát tiếp!';
+      document.getElementById('btnHeat5').disabled = false;
+    });
+  }
+
+  function st5Heat() {
+    if (!st5HasIodine || st5Heated) return;
+    st5Heated = true;
+    document.getElementById('btnHeat5').disabled = true;
+    document.getElementById('tubeAssembly').style.marginBottom = '72px';
+    document.getElementById('alcoholLamp').style.display = 'flex';
+    document.getElementById('tempBadge').textContent = '🌡️ Nhiệt độ: 85°C (Đang đun nóng)';
+
+    setTimeout(() => {
+      document.getElementById('liquid').style.backgroundColor = 'rgba(241, 245, 249, 0.85)';
+      document.getElementById('statusPill').textContent = 'Khi đun nóng: Màu xanh tím BIẾN MẤT (dung dịch trở lại không màu)!';
+      document.getElementById('infoPhenomenon').textContent = '🔥 Khi đun nóng, cấu trúc xoắn của tinh bột duỗi ra làm phân tử I₂ thoát ra ngoài nên màu xanh tím biến mất. Bấm "Để nguội tự nhiên" để kiểm chứng!';
+      document.getElementById('btnCool5').disabled = false;
+    }, 700);
+  }
+
+  function st5Cool() {
+    if (!st5Heated) return;
+    st5Heated = false;
+    document.getElementById('btnCool5').disabled = true;
+    document.getElementById('alcoholLamp').style.display = 'none';
+    document.getElementById('tubeAssembly').style.marginBottom = '0px';
+    document.getElementById('tempBadge').textContent = '🌡️ Nhiệt độ: 28°C (Đã nguội)';
+
+    setTimeout(() => {
+      document.getElementById('liquid').style.backgroundColor = 'rgba(30, 27, 75, 0.92)';
+      document.getElementById('statusPill').textContent = 'Khi để nguội: Màu XANH TÍM ĐẶC TRƯNG hiện trở lại!';
+      document.getElementById('infoPhenomenon').textContent = '❄️ Khi để nguội, mạch tinh bột co xoắn trở lại và giữ lấy các phân tử I₂ nên màu XANH TÍM phục hồi hoàn toàn!';
+      document.getElementById('btnHeat5').disabled = false;
+    }, 600);
+  }
+
+  /* ===== QUIZ MINI-GAME ===== */
+  const quizData = [
+    {
+      q: 'Câu 1: Nhỏ dung dịch Phenolphthalein vào ống nghiệm chứa dung dịch NaOH, sau đó nhỏ từ từ dung dịch HCl đến dư thì hiện tượng màu sắc diễn ra như thế nào?',
+      opts: [
+        'A. Từ không màu chuyển sang xanh lam, sau đó hóa đỏ.',
+        'B. Từ không màu chuyển sang hồng cánh sen, sau đó mất màu trở lại không màu.',
+        'C. Từ tím chuyển sang đỏ, sau đó chuyển sang vàng lục.',
+        'D. Xuất hiện kết tủa trắng không tan.'
+      ],
+      ans: 1,
+      explain: 'Phenolphthalein hóa hồng trong bazơ (NaOH). Khi nhỏ axit HCl vào xảy ra phản ứng trung hòa HCl + NaOH → NaCl + H₂O làm hết bazơ nên mất màu hồng.'
+    },
+    {
+      q: 'Câu 2: Hoạt chất tự nhiên nào trong bắp cải tím và hoa đậu biếc giúp chúng đổi màu theo độ pH của môi trường?',
+      opts: [
+        'A. Diệp lục (Chlorophyll)',
+        'B. Tinh bột (Amylose)',
+        'C. Anthocyanin',
+        'D. Phenolphthalein'
+      ],
+      ans: 2,
+      explain: 'Anthocyanin là sắc tố thực vật nhạy cảm với nồng độ ion H⁺ và OH⁻, tạo dải màu từ đỏ hồng (axit) sang tím (trung tính) và xanh lục/vàng (bazơ).'
+    },
+    {
+      q: 'Câu 3: Khi cho dung dịch NaOH tác dụng với dung dịch FeCl₃, kết tủa thu được có màu gì?',
+      opts: [
+        'A. Màu xanh lam đậm',
+        'B. Màu nâu đỏ',
+        'C. Màu trắng xanh',
+        'D. Màu vàng tươi'
+      ],
+      ans: 1,
+      explain: 'Phản ứng FeCl₃ + 3NaOH → Fe(OH)₃↓ + 3NaCl tạo kết tủa keo sắt(III) hiđroxit màu nâu đỏ đặc trưng.'
+    },
+    {
+      q: 'Câu 4: Ngâm một đinh sắt sạch vào dung dịch CuSO₄ màu xanh lam, sau một thời gian quan sát thấy hiện tượng gì?',
+      opts: [
+        'A. Dung dịch đậm màu hơn, đinh sắt tan hết không có chất rắn bám.',
+        'B. Dung dịch xanh lam nhạt dần, có lớp kim loại màu đỏ gạch bám ngoài đinh sắt.',
+        'C. Xuất hiện bọt khí màu nâu đỏ thoát ra.',
+        'D. Dung dịch chuyển ngay sang màu tím than.'
+      ],
+      ans: 1,
+      explain: 'Sắt đẩy đồng ra khỏi muối: Fe + CuSO₄ → FeSO₄ + Cu↓. Đồng sinh ra màu đỏ gạch bám ngoài đinh sắt, dung dịch CuSO₄ nhạt màu dần.'
+    },
+    {
+      q: 'Câu 5: Nhỏ dung dịch Iốt vào lát khoai tây tươi thấy xuất hiện màu xanh tím. Nếu đem hơ nóng lát khoai tây đó thì màu xanh tím sẽ thay đổi ra sao?',
+      opts: [
+        'A. Đậm màu hơn và chuyển sang đen.',
+        'B. Chuyển sang màu đỏ gạch.',
+        'C. Nhạt dần rồi biến mất; khi để nguội màu xanh tím hiện trở lại.',
+        'D. Không có bất kỳ sự thay đổi nào.'
+      ],
+      ans: 2,
+      explain: 'Khi đun nóng, cấu trúc xoắn của tinh bột duỗi ra giải phóng I₂ làm mất màu; khi để nguội mạch xoắn phục hồi giữ I₂ lại nên màu xanh tím xuất hiện lại.'
+    }
+  ];
+
+  function openQuiz() {
+    const body = document.getElementById('quizBody');
+    body.innerHTML = '';
+    quizData.forEach((item, qIdx) => {
+      const card = document.createElement('div');
+      card.className = 'q-item';
+      let optsHtml = item.opts.map((opt, oIdx) =>
+        `<button class="q-opt" id="q-${qIdx}-opt-${oIdx}" onclick="checkAnswer(${qIdx}, ${oIdx})">${opt}</button>`
+      ).join('');
+      card.innerHTML = `
+        <div class="q-title">${item.q}</div>
+        <div class="q-options">${optsHtml}</div>
+        <div class="q-feedback" id="q-fb-${qIdx}">${item.explain}</div>
+      `;
+      body.appendChild(card);
+    });
+    document.getElementById('quizModal').classList.add('open');
+  }
+
+  function checkAnswer(qIdx, oIdx) {
+    const item = quizData[qIdx];
+    item.opts.forEach((_, idx) => {
+      const btn = document.getElementById(`q-${qIdx}-opt-${idx}`);
+      btn.disabled = true;
+      if (idx === item.ans) btn.classList.add('correct');
+      else if (idx === oIdx) btn.classList.add('wrong');
+    });
+    const fb = document.getElementById(`q-fb-${qIdx}`);
+    fb.style.display = 'block';
+    fb.style.color = (oIdx === item.ans) ? '#15803d' : '#b91c1c';
+    fb.textContent = (oIdx === item.ans ? '🎉 Chính xác! ' : '❌ Chưa đúng. ') + item.explain;
+  }
+
+  function closeQuiz() {
+    document.getElementById('quizModal').classList.remove('open');
+  }
+
+  function toggleFullscreen() {
+    if (!document.fullscreenElement) {
+      document.documentElement.requestFullscreen().catch(() => {});
+    } else {
+      document.exitFullscreen().catch(() => {});
+    }
+  }
+
+  // Initialize on load
+  initPhBar();
+  selectStation(0);
+</script>
+</body>
+</html>
